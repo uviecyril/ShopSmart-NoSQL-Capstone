@@ -1,0 +1,69 @@
+# ShopSmart - Smart Retail Store Analytics
+# Student: Cyril Edemu
+# Course: ITDS 1374
+# Houston City College - Fall 2026
+# Database: Redis Cloud
+# Individual Capstone Project
+
+# 1. CREATE SHOPPING CARTS
+
+HSET cart:C001 P001 1 P002 1
+HSET cart:C002 P001 1 P003 1
+HSET cart:C003 P002 2 P003 1
+
+# 2. READ SHOPPING CARTS
+
+HGETALL cart:C001
+HGETALL cart:C002
+HGETALL cart:C003
+
+# 3. UPDATE SHOPPING CART
+
+HINCRBY cart:C001 P001 1
+
+# 4. REMOVE PRODUCT FROM CART
+
+HDEL cart:C001 P002
+
+# 5. QUERY PRODUCT QUANTITY
+
+HGET cart:C001 P001
+
+# 6. COUNT DIFFERENT PRODUCTS IN CART
+
+HLEN cart:C003
+
+# 7. CREATE CUSTOMER SESSIONS
+
+SET session:C001 active EX 3600
+SET session:C002 active EX 3600
+SET session:C003 active EX 3600
+
+# 8. VERIFY CUSTOMER SESSIONS
+
+GET session:C001
+GET session:C002
+GET session:C003
+
+# 9. CHECK SESSION EXPIRATION
+
+TTL session:C001
+TTL session:C002
+TTL session:C003
+
+# 10. DEMONSTRATE AUTOMATIC EXPIRATION
+
+SET session:TEST active EX 10
+TTL session:TEST
+
+# Wait 10 seconds before running:
+
+GET session:TEST
+
+# Expected result: nil
+
+# 11. DELETE TEMPORARY TEST SESSION
+
+DEL session:TEST
+
+# End of Redis demonstration
